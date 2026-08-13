@@ -1,0 +1,24 @@
+/* src/pages/Dashboard.css */
+.nav-item .active-indicator {
+  opacity: 0;
+  transform: scaleX(0);
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-item.active {
+  color: #0F52BA;
+}
+
+.nav-item.active .active-indicator {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.nav-item.active svg {
+  stroke: #0F52BA;
+  filter: drop-shadow(0px 2px 4px rgba(15, 82, 186, 0.25));
+}
+
+.nav-item:active {
+  transform: scale(0.92);
+}

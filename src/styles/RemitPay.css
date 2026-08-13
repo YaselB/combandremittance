@@ -1,0 +1,27 @@
+/* src/pages/RemitPay.css */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+}
+
+.method-card.selected {
+  border-color: #0066FF !important;
+  background-color: #EFF6FF !important;
+}
+
+.notepad-paper {
+  background: #FFFDF2;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 0);
+  background-size: 20px 20px;
+  box-shadow: 0 20px 40px -15px rgba(10, 25, 47, 0.12);
+}
+
+.notepad-top-border {
+  border-top: 10px dashed #cbd5e1;
+}
+
+/* Para que los selectores de pasos se vean bien */
+.step-circle {
+  transition: all 0.3s ease;
+}
