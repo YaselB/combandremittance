@@ -1,5 +1,6 @@
 // src/pages/HomePage.tsx
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom'; // ← importar useNavigate
 import '../styles/HomePage.css';
 
 // ======================== TIPOS ========================
@@ -57,6 +58,8 @@ const RECHARGE_RATE_CUP = 46;
 
 // ======================== COMPONENTE ========================
 const HomePage: React.FC = () => {
+  const navigate = useNavigate(); // ← hook para navegar
+
   // ======== ESTADOS PRINCIPALES ========
   const [currentTab, setCurrentTab] = useState<ServiceTab>('remesas');
   const [currentMethod, setCurrentMethod] = useState<RateKey>('cup_cash');
@@ -164,7 +167,7 @@ const HomePage: React.FC = () => {
     setAmount(val);
   };
 
-  // ======== AUTENTICACIÓN ========
+  // ======== AUTENTICACIÓN MODIFICADA ========
   const handleRegister = (e: React.FormEvent) => {
     e.preventDefault();
     if (!regName || !regPhone || !regPass || regPass !== regPassConfirm || !regTerms) {
@@ -173,11 +176,14 @@ const HomePage: React.FC = () => {
     }
     setCurrentUser({ name: regName, phone: '+1 ' + regPhone });
     setShowAuthModal(false);
+    // Resetear campos
     setRegName('');
     setRegPhone('');
     setRegPass('');
     setRegPassConfirm('');
     setRegTerms(false);
+    // Redirigir al Dashboard
+    navigate('/dashboard');
   };
 
   const handleLogin = (e: React.FormEvent) => {
@@ -190,6 +196,8 @@ const HomePage: React.FC = () => {
     setShowAuthModal(false);
     setLoginPhone('');
     setLoginPass('');
+    // Redirigir al Dashboard
+    navigate('/dashboard');
   };
 
   const handleLogout = () => {
@@ -390,7 +398,7 @@ const HomePage: React.FC = () => {
                 completa tu envío de forma rápida y segura.
               </p>
 
-              {/* Tabs: Remesas - Recargas - Combos */}
+              {/* Tabs */}
               <div className="grid grid-cols-3 gap-2 p-1.5 bg-slate-200/80 rounded-2xl border border-slate-300/70 max-w-md mx-auto lg:mx-0 shadow-inner">
                 {(['remesas', 'recargas', 'combos'] as ServiceTab[]).map((tab) => {
                   const iconMap: Record<ServiceTab, string> = {
@@ -421,7 +429,7 @@ const HomePage: React.FC = () => {
               </div>
             </div>
 
-            {/* Calculadora / Formulario */}
+            {/* Calculadora */}
             <div className="lg:col-span-7">
               <div className="glass-card rounded-3xl p-5 sm:p-6 shadow-2xl shadow-blue-900/10 border border-slate-200/90 relative">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
